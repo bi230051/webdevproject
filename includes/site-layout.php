@@ -17,11 +17,11 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
     $scriptPath = str_replace('\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
     $isAdminPage = preg_match('~(?:^|/)admin(?:/|$)~', $scriptPath) === 1;
     $isAdminContext = $isAdminPage || ($_SESSION['role'] ?? '') === 'admin';
-    $pageClass = match ($currentScript) {
-        'login.php' => 'portal-account-page',
-        'products.php' => 'portal-admin-page',
-        'checkout.php' => 'portal-checkout-page',
-        'orders.php' => 'portal-orders-page',
+    $pageClass = match (true) {
+        $currentScript === 'login.php' => 'portal-account-page',
+        $isAdminPage && ($currentScript === 'products.php' || $currentScript === 'orders.php') => 'portal-admin-page',
+        $currentScript === 'checkout.php' => 'portal-checkout-page',
+        $currentScript === 'orders.php' => 'portal-orders-page',
         default => '',
     };
     $cartHref = is_file(__DIR__ . '/../shop/cart.php')
@@ -48,7 +48,8 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
 
         <div class="sf-nav-center">
             <?php if ($isAdminPage): ?>
-                <a href="<?= h($root) ?>admin/products.php" class="sf-nav-link is-active">Products</a>
+                <a href="<?= h($root) ?>admin/products.php" class="sf-nav-link<?= $currentScript === 'products.php' ? ' is-active' : '' ?>">Products</a>
+                <a href="<?= h($root) ?>admin/orders.php" class="sf-nav-link<?= $currentScript === 'orders.php' ? ' is-active' : '' ?>">Orders</a>
             <?php else: ?>
             <a href="<?= h($root) ?>index.php" class="sf-nav-link<?= $currentScript === 'index.php' ? ' is-active' : '' ?>">Home</a>
             <a href="<?= h($root) ?>deals.php" class="sf-nav-link<?= $currentScript === 'deals.php' ? ' is-active' : '' ?>">Shop</a>
@@ -58,6 +59,7 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
             <a href="<?= h($root) ?>contact.php" class="sf-nav-link">Locations &amp; Contact</a>
             <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
                 <a href="<?= h($root) ?>admin/products.php" class="sf-nav-link">Products</a>
+                <a href="<?= h($root) ?>admin/orders.php" class="sf-nav-link">Orders</a>
             <?php endif; ?>
             <?php endif; ?>
         </div>
