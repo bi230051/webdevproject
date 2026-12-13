@@ -354,7 +354,7 @@ page_start($pageTitle);
                     <li><a href="deals.php?category%5B%5D=Brewing+Gear">Brewing gear</a></li>
                     <li><a href="faq.php">FAQ &amp; Shipping</a></li>
                     <li><a href="index.php#brew-guides">Brew guides</a></li>
-                    <li><a href="index.php#our-story">Our story</a></li>
+                    <li><a href="about.php">Our story</a></li>
                 </ul>
             </div>
 
