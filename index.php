@@ -200,7 +200,7 @@ page_start('Home');
                 <h2 class="home-h2 home-h2-large">Small steps.<br>A better cup.</h2>
                 <p class="home-sub home-sub-spaced">Watch our baristas share the techniques behind a delicious everyday brew.</p>
                 <p class="home-video-note">Preview auto-plays muted &middot; Play to watch</p>
-                <a href="<?= h($shopUrl) ?>" class="sf-btn sf-btn-light">Explore Brew Guides</a>
+                <a href="brew-guides.php" class="sf-btn sf-btn-light">Explore Brew Guides</a>
             </div>
         </div>
     </div>
@@ -252,7 +252,7 @@ page_start('Home');
                     <li><a href="deals.php">Shop all coffee</a></li>
                     <li><a href="deals.php?category%5B%5D=Brewing+Gear">Brewing gear</a></li>
                     <li><a href="faq.php">FAQ &amp; Shipping</a></li>
-                    <li><a href="index.php#brew-guides">Brew guides</a></li>
+                    <li><a href="brew-guides.php">Brew guides</a></li>
                     <li><a href="about.php">Our story</a></li>
                 </ul>
             </div>
